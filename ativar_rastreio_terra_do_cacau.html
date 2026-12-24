@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ativar Rastreio | Terra do Cacau</title>
+  <style>
+    :root {
+      --bg: #faf5f0;
+      --surface: #ffffff;
+      --cocoa-dark: #24120b;
+      --cocoa: #4a2515;
+      --caramel: #b86b35;
+      --caramel-hover: #9a5525;
+      --text: #2b1a12;
+      --muted: #6e584d;
+      --border: #e6d7cb;
+      --ok-bg: #eef7f0;
+      --ok-text: #1e6b3a;
+      --warn-bg: #fff6e8;
+      --warn-text: #8a5308;
+      --pix-bg: #f8fafd;
+      --pix-border: #dbe4f0;
+      --pix-ink: #2c4a70;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #f1e2d3, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--cocoa-dark);
+      color: #ffffff;
+      padding: 18px 24px;
+      border-bottom: 3px solid var(--caramel);
+      box-shadow: 0 4px 16px rgba(36, 18, 11, 0.14);
+    }
+
+    .header-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+    }
+
+    .brand span {
+      font-size: 0.84rem;
+      color: #e6cbb7;
+    }
+
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 224, 196, 0.25);
+      color: #ffe8d4;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .step-pill::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--caramel);
+    }
+
+    main {
+      width: 100%;
+      max-width: 620px;
+      margin: 32px auto;
+      padding: 0 20px 48px;
+      flex: 1;
+    }
+
+    .step {
+      display: none;
+    }
+
+    .step.active {
+      display: block;
+      animation: stepIn 0.28s ease;
+    }
+
+    @keyframes stepIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 12px 32px rgba(36, 18, 11, 0.08);
+    }
+
+    .road-banner {
+      background: linear-gradient(135deg, var(--cocoa-dark) 0%, var(--cocoa) 100%);
+      border-radius: 14px;
+      padding: 18px 18px 14px;
+      color: #ffffff;
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 224, 196, 0.16);
+    }
+
+    .road-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .road-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #ffd8b5;
+      font-weight: 800;
+    }
+
+    .road-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .road-track {
+      position: relative;
+      height: 40px;
+      border-bottom: 2px dashed rgba(255, 255, 255, 0.35);
+      overflow: hidden;
+    }
+
+    .truck {
+      position: absolute;
+      bottom: 4px;
+      font-size: 28px;
+      line-height: 1;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+      transform: scaleX(-1);
+      animation: driveRoad 5.5s linear infinite;
+    }
+
+    @keyframes driveRoad {
+      0% {
+        left: -44px;
+        transform: translateX(0) scaleX(-1);
+      }
+      100% {
+        left: calc(100% + 44px);
+        transform: translateX(0) scaleX(-1);
+      }
+    }
+
+    h1 {
+      font-size: 1.48rem;
+      color: var(--cocoa-dark);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .timeline {
+      list-style: none;
+      margin: 0 0 24px;
+      padding: 16px 18px 16px 38px;
+      border-radius: 14px;
+      background: #fcf9f6;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 21px;
+      top: 24px;
+      bottom: 24px;
+      width: 2px;
+      background: #e2d2c5;
+    }
+
+    .timeline li {
+      position: relative;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+    }
+
+    .timeline li:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      left: -24px;
+      top: 4px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #d8c7ba;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1px #cbb8a8;
+    }
+
+    .timeline li.done::before {
+      background: var(--ok-text);
+      box-shadow: 0 0 0 2px var(--ok-bg);
+    }
+
+    .timeline li.current::before {
+      background: var(--caramel);
+      box-shadow: 0 0 0 5px rgba(184, 107, 53, 0.22);
+    }
+
+    .timeline li strong {
+      display: block;
+      color: var(--cocoa-dark);
+      font-size: 0.94rem;
+    }
+
+    .timeline li.done strong::after {
+      content: " ✓";
+      color: var(--ok-text);
+      font-weight: 800;
+    }
+
+    .timeline li span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .timeline li.pending strong,
+    .timeline li.pending span {
+      color: #9b887e;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--cocoa);
+    }
+
+    input[type="email"] {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      font-size: 0.98rem;
+      margin-bottom: 14px;
+      background: #fffdfb;
+      color: var(--text);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="email"]:focus {
+      outline: none;
+      border-color: var(--caramel);
+      box-shadow: 0 0 0 4px rgba(184, 107, 53, 0.18);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px 18px;
+      border: 0;
+      border-radius: 11px;
+      background: var(--caramel);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn:hover {
+      background: var(--caramel-hover);
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-secondary {
+      background: #efe5dc;
+      color: var(--cocoa-dark);
+      margin-top: 10px;
+    }
+
+    .btn-secondary:hover {
+      background: #e3d4c7;
+    }
+
+    .pix-panel {
+      background: var(--pix-bg);
+      border: 1px solid var(--pix-border);
+      border-radius: 14px;
+      padding: 22px 18px;
+      text-align: center;
+      margin: 16px 0 20px;
+    }
+
+    .pix-title {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--pix-ink);
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
+    }
+
+    .pix-desc {
+      font-size: 0.9rem;
+      color: var(--pix-ink);
+      margin-bottom: 16px;
+    }
+
+    .pix-key-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #ffffff;
+      border: 1.5px dashed #9fb3c8;
+      border-radius: 11px;
+      padding: 13px 14px;
+      margin-bottom: 14px;
+    }
+
+    .pix-key-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--pix-ink);
+    }
+
+    .pix-key-value {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--pix-ink);
+      letter-spacing: 0.02em;
+      user-select: all;
+    }
+
+    .copy-status {
+      min-height: 22px;
+      margin-top: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ok-text);
+    }
+
+    .maintenance-box {
+      text-align: center;
+      padding: 12px 4px;
+    }
+
+    .maintenance-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 34px;
+      background: var(--warn-bg);
+      border: 1px solid #f0d7b0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <strong>Terra do Cacau</strong>
+        <span>Direto da origem até você • Central de Rastreio</span>
+      </div>
+      <span id="stepPill" class="step-pill">Etapa 1 de 3</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- ETAPA 1: STATUS + E-MAIL -->
+    <section id="step1" class="step active">
+      <div class="card">
+        <div class="road-banner">
+          <div class="road-top">
+            <span class="road-label">Status atual: Preparando na origem</span>
+            <span class="road-tag">Em preparação</span>
+          </div>
+          <div class="road-track">
+            <div class="truck" aria-hidden="true">🚚</div>
+          </div>
+        </div>
+
+        <h1>Ativar código de rastreio</h1>
+        <p class="subtitle">
+          Seu pedido foi confirmado e está em preparação na origem. Informe seu e-mail para liberar a ativação.
+        </p>
+
+        <ul class="timeline">
+          <li class="done">
+            <strong>Pedido confirmado</strong>
+            <span>Concluído • Pagamento do pedido aprovado</span>
+          </li>
+          <li class="current">
+            <strong>Preparando na origem</strong>
+            <span>Ativo • Separação e embalagem para envio</span>
+          </li>
+          <li class="pending">
+            <strong>Coleta agendada</strong>
+            <span>Pendente • Aguardando ativação do rastreio</span>
+          </li>
+          <li class="pending">
+            <strong>Em trânsito</strong>
+            <span>Pendente • Em rota para o endereço de entrega</span>
+          </li>
+          <li class="pending">
+            <strong>Entregue</strong>
+            <span>Pendente • Finalização do pedido</span>
+          </li>
+        </ul>
+
+        <form id="emailForm">
+          <label for="emailInput">Seu e-mail</label>
+          <input
+            id="emailInput"
+            type="email"
+            placeholder="seuemail@exemplo.com"
+            autocomplete="email"
+            required
+          />
+          <button type="submit" class="btn">Continuar para ativação</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ETAPA 2: ATIVAÇÃO VIA PIX (SEM QR CODE) -->
+    <section id="step2" class="step">
+      <div class="card">
+        <h1>Ativação via Pix</h1>
+        <p class="subtitle">
+          E-mail vinculado: <strong id="emailDisplay"></strong>
+        </p>
+
+        <div class="pix-panel">
+          <div class="pix-title">VALOR EM ABERTO</div>
+          <div class="pix-desc">
+            Você deverar colocar o valor combinado ao realizar o pagamento
+          </div>
+
+          <div class="pix-key-box">
+            <span class="pix-key-label">Chave Pix</span>
+            <span id="pixKeyText" class="pix-key-value">34.403.666/0001-02</span>
+          </div>
+
+          <button id="copyPixBtn" type="button" class="btn">Copiar Chave Pix</button>
+          <div id="copyStatus" class="copy-status" role="status"></div>
+        </div>
+
+        <button id="nextBtn" type="button" class="btn">Próximo</button>
+        <button id="backBtn" type="button" class="btn btn-secondary">Voltar</button>
+      </div>
+    </section>
+
+    <!-- ETAPA 3: SITE EM MANUTENÇÃO -->
+    <section id="step3" class="step">
+      <div class="card maintenance-box">
+        <div class="maintenance-icon" aria-hidden="true">🛠️</div>
+        <h1>Site em manutenção</h1>
+        <p class="subtitle">
+          Estamos realizando uma atualização temporária na central de rastreio. Por favor, tente novamente em alguns instantes.
+        </p>
+        <button id="restartBtn" type="button" class="btn">Voltar ao início</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Terra do Cacau • Direto da origem até você
+  </footer>
+
+  <script>
+    (function () {
+      const step1 = document.getElementById("step1");
+      const step2 = document.getElementById("step2");
+      const step3 = document.getElementById("step3");
+      const stepPill = document.getElementById("stepPill");
+
+      const emailForm = document.getElementById("emailForm");
+      const emailInput = document.getElementById("emailInput");
+      const emailDisplay = document.getElementById("emailDisplay");
+
+      const copyPixBtn = document.getElementById("copyPixBtn");
+      const pixKeyText = document.getElementById("pixKeyText");
+      const copyStatus = document.getElementById("copyStatus");
+
+      const nextBtn = document.getElementById("nextBtn");
+      const backBtn = document.getElementById("backBtn");
+      const restartBtn = document.getElementById("restartBtn");
+
+      function goToStep(target, num) {
+        [step1, step2, step3].forEach((el) => el.classList.remove("active"));
+        target.classList.add("active");
+        stepPill.textContent = "Etapa " + num + " de 3";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function copyFallback(text) {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        let copied = false;
+        try {
+          copied = document.execCommand("copy");
+        } finally {
+          document.body.removeChild(area);
+        }
+        return copied;
+      }
+
+      emailForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const email = emailInput.value.trim();
+        if (!email) return;
+        emailDisplay.textContent = email;
+        copyStatus.textContent = "";
+        goToStep(step2, 2);
+      });
+
+      copyPixBtn.addEventListener("click", async () => {
+        const key = pixKeyText.textContent.trim();
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(key);
+            copyStatus.textContent = "Chave Pix copiada com sucesso!";
+          } else {
+            copyStatus.textContent = copyFallback(key)
+              ? "Chave Pix copiada!"
+              : "Copie manualmente: " + key;
+          }
+        } catch {
+          copyStatus.textContent = copyFallback(key)
+            ? "Chave Pix copiada!"
+            : "Copie manualmente: " + key;
+        }
+      });
+
+      nextBtn.addEventListener("click", () => goToStep(step3, 3));
+      backBtn.addEventListener("click", () => goToStep(step1, 1));
+      restartBtn.addEventListener("click", () => {
+        emailForm.reset();
+        copyStatus.textContent = "";
+        goToStep(step1, 1);
+      });
+    })();
+  </script>
+</body>
+</html>
